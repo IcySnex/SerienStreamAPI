@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SerienStream.App.Localization"
+        x:Class="SerienStream.App.Views.CaptchaUnlockWindow"
+        Title="Captcha freischalten"
+        Width="980"
+        Height="720"
+        MinWidth="720"
+        MinHeight="520"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Classes="card-muted" Margin="12,12,12,0" Padding="14">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="section-title" Text="{loc:Localize Captcha.Heading}" />
+        <TextBlock Classes="hint" TextWrapping="Wrap"
+                   Text="{loc:Localize Captcha.Instructions}" />
+        <TextBlock x:Name="StatusText" Classes="meta" Text="" />
+      </StackPanel>
+    </Border>
+
+    <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="12">
+      <Button Content="{loc:Localize Captcha.PauseAll}"
+              Click="OnPauseAll"
+              Classes="secondary"
+              HorizontalAlignment="Left"
+              ToolTip.Tip="{loc:Localize Captcha.PauseAll.Tooltip}" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+        <Button Content="{loc:Localize Captcha.Cancel}" Click="OnCancel" Classes="secondary" />
+        <Button x:Name="ConfirmButton" Content="{loc:Localize Captcha.Confirm}" Click="OnConfirm" Classes="accent" IsEnabled="False" />
+      </StackPanel>
+    </Grid>
+
+    <Border Margin="12" ClipToBounds="True" CornerRadius="8" Background="#0B1016">
+      <NativeWebView x:Name="WebView"
+                     NavigationCompleted="OnNavigationCompleted"
+                     NavigationStarted="OnNavigationStarted"
+                     WebMessageReceived="OnWebMessageReceived"
+                     WebResourceRequested="OnWebResourceRequested" />
+    </Border>
+  </DockPanel>
+</Window>

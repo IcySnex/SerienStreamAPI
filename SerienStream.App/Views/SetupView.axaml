@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SerienStream.App.ViewModels"
+             xmlns:loc="using:SerienStream.App.Localization"
+             x:Class="SerienStream.App.Views.SetupView"
+             x:DataType="vm:SetupViewModel">
+  <ScrollViewer>
+    <StackPanel Classes="page setup-page" Spacing="18" MaxWidth="560" HorizontalAlignment="Center">
+      <StackPanel Spacing="8" Margin="0,24,0,12">
+        <TextBlock Classes="brand-side" Text="SerienStream" HorizontalAlignment="Center" />
+        <TextBlock Classes="title" Text="{loc:Localize Setup.Title}" HorizontalAlignment="Center" TextAlignment="Center" />
+        <TextBlock Classes="subtitle" Text="{loc:Localize Setup.Subtitle}" TextWrapping="Wrap" TextAlignment="Center" />
+      </StackPanel>
+
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{loc:Localize Settings.UiLanguage}" />
+        <ComboBox ItemsSource="{Binding UiLanguageOptions}"
+                  SelectedItem="{Binding UiLanguage}"
+                  Width="240"
+                  HorizontalAlignment="Left">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="loc:UiLanguage">
+              <TextBlock Text="{Binding Converter={x:Static loc:LocUiLanguageConverter.Instance}}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{loc:Localize Settings.DownloadFolder}" />
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBox Text="{Binding DownloadFolder}" />
+          <Button Grid.Column="1" Margin="8,0,0,0" Classes="secondary"
+                  Content="{loc:Localize Setup.BrowseFolder}"
+                  Command="{Binding BrowseDownloadFolderCommand}" />
+        </Grid>
+      </StackPanel>
+
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{loc:Localize Settings.FfmpegPath}" />
+        <Grid ColumnDefinitions="*,Auto,Auto">
+          <TextBox Text="{Binding FfmpegPath}" />
+          <Button Grid.Column="1" Margin="8,0,0,0" Classes="secondary"
+                  Content="{loc:Localize Settings.DetectFfmpeg}"
+                  Command="{Binding DetectFfmpegCommand}" />
+          <Button Grid.Column="2" Margin="8,0,0,0" Classes="secondary"
+                  Content="{loc:Localize Setup.BrowseFfmpeg}"
+                  Command="{Binding BrowseFfmpegCommand}" />
+        </Grid>
+        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{loc:Localize Setup.FfmpegHint}" />
+      </StackPanel>
+
+      <Button Classes="accent" HorizontalAlignment="Left" Margin="0,8,0,0"
+              Content="{loc:Localize Setup.Continue}"
+              Command="{Binding CompleteCommand}" />
+
+      <Border Classes="status-error" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" />
+      </Border>
+      <Border Classes="status-ok" IsVisible="{Binding WarningMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <TextBlock Text="{Binding WarningMessage}" TextWrapping="Wrap" />
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

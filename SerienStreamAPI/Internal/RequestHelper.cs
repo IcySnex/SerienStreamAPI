@@ -59,8 +59,15 @@ internal class RequestHelper
             RequestUri = builder.Uri
         };
         if (headers is not null)
+        {
             foreach ((string key, string value) in headers)
-                request.Headers.Add(key, value);
+            {
+                if (string.Equals(key, "Referer", StringComparison.OrdinalIgnoreCase))
+                    request.Headers.Referrer = new Uri(value);
+                else
+                    request.Headers.TryAddWithoutValidation(key, value);
+            }
+        }
 
         logger?.LogInformation("[RequestHelper-GetAsync] Sending HTTP request. GET: {url}.", url);
         return httpClient.SendAsync(request, cancellationToken);

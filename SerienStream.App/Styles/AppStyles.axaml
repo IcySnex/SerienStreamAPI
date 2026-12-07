@@ -1,0 +1,245 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Style Selector="Window">
+    <Setter Property="Background" Value="#0F1419" />
+    <Setter Property="Foreground" Value="#E8EEF4" />
+    <Setter Property="FontFamily" Value="Segoe UI, SF Pro Text, Helvetica Neue, sans-serif" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+
+  <Style Selector="Border.sidebar">
+    <Setter Property="Background" Value="#141B24" />
+    <Setter Property="BorderBrush" Value="#1F2A36" />
+    <Setter Property="BorderThickness" Value="0,0,1,0" />
+  </Style>
+
+  <Style Selector="Border.content-shell">
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#121820" Offset="0" />
+        <GradientStop Color="#0C1218" Offset="1" />
+      </LinearGradientBrush>
+    </Setter>
+    <Setter Property="Padding" Value="28" />
+  </Style>
+
+  <Style Selector="TextBlock.brand">
+    <Setter Property="FontSize" Value="42" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="LetterSpacing" Value="-0.5" />
+    <Setter Property="Foreground" Value="#F4F7FA" />
+  </Style>
+
+  <Style Selector="TextBlock.brand-side">
+    <Setter Property="FontSize" Value="22" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="#F4F7FA" />
+  </Style>
+
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontSize" Value="28" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="#F4F7FA" />
+  </Style>
+
+  <Style Selector="TextBlock.section-title">
+    <Setter Property="FontSize" Value="18" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="TextBlock.subtitle">
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="Foreground" Value="#9AA8B6" />
+    <Setter Property="LineHeight" Value="24" />
+  </Style>
+
+  <Style Selector="TextBlock.body">
+    <Setter Property="Foreground" Value="#C5D0DA" />
+    <Setter Property="LineHeight" Value="22" />
+  </Style>
+
+  <Style Selector="TextBlock.meta">
+    <Setter Property="Foreground" Value="#7FD0C5" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <Style Selector="TextBlock.label">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="#D6DEE7" />
+  </Style>
+
+  <Style Selector="TextBlock.hint">
+    <Setter Property="Foreground" Value="#7A8896" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+
+  <Style Selector="TextBlock.error">
+    <Setter Property="Foreground" Value="#F07178" />
+  </Style>
+
+  <Style Selector="TextBlock.ep-number">
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="#7FD0C5" />
+  </Style>
+
+  <Style Selector="TextBlock.ep-title">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="TextBlock.badge">
+    <Setter Property="Foreground" Value="#7FD0C5" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="StackPanel.page">
+    <Setter Property="Margin" Value="0" />
+  </Style>
+
+  <Style Selector="StackPanel.page-header">
+    <Setter Property="Margin" Value="0,0,0,12" />
+  </Style>
+
+  <Style Selector="Button.accent">
+    <Setter Property="Background" Value="#2AA89A" />
+    <Setter Property="Foreground" Value="#061014" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="16,10" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+
+  <Style Selector="Button.accent:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#35C0B0" />
+  </Style>
+
+  <Style Selector="Button.secondary">
+    <Setter Property="Background" Value="#1C2733" />
+    <Setter Property="Foreground" Value="#E8EEF4" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="BorderBrush" Value="#2A3745" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <Style Selector="Button.chip">
+    <Setter Property="Background" Value="#1A2430" />
+    <Setter Property="Foreground" Value="#D6DEE7" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="BorderBrush" Value="#2A3745" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <Style Selector="Button.nav">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="#B7C3CF" />
+    <Setter Property="Padding" Value="14,12" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+
+  <Style Selector="Button.nav:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#1C2733" />
+    <Setter Property="Foreground" Value="#F4F7FA" />
+  </Style>
+
+  <Style Selector="Button.link">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="#7FD0C5" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+
+  <Style Selector="TextBox">
+    <Setter Property="Background" Value="#18212B" />
+    <Setter Property="Foreground" Value="#E8EEF4" />
+    <Setter Property="BorderBrush" Value="#2A3745" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="12,10" />
+  </Style>
+
+  <Style Selector="TextBox.search">
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="MinHeight" Value="44" />
+  </Style>
+
+  <Style Selector="ComboBox">
+    <Setter Property="Background" Value="#18212B" />
+    <Setter Property="Foreground" Value="#E8EEF4" />
+    <Setter Property="BorderBrush" Value="#2A3745" />
+    <Setter Property="CornerRadius" Value="8" />
+  </Style>
+
+  <Style Selector="Border.card-muted">
+    <Setter Property="Background" Value="#151C25" />
+    <Setter Property="BorderBrush" Value="#243040" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="16" />
+  </Style>
+
+  <Style Selector="Border.banner">
+    <Setter Property="Background" Value="#1A2430" />
+    <Setter Property="CornerRadius" Value="12" />
+  </Style>
+
+  <Style Selector="Border.side-panel">
+    <Setter Property="Background" Value="#141B24" />
+    <Setter Property="BorderBrush" Value="#243040" />
+    <Setter Property="BorderThickness" Value="1,0,0,0" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="Margin" Value="16,0,0,0" />
+  </Style>
+
+  <Style Selector="Border.job-card">
+    <Setter Property="Background" Value="#151C25" />
+    <Setter Property="BorderBrush" Value="#243040" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="14" />
+  </Style>
+
+  <Style Selector="Border.status-error">
+    <Setter Property="Background" Value="#2A1719" />
+    <Setter Property="BorderBrush" Value="#5A2A30" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="12" />
+  </Style>
+
+  <Style Selector="Border.status-ok">
+    <Setter Property="Background" Value="#14251F" />
+    <Setter Property="BorderBrush" Value="#2A5A4A" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="12" />
+  </Style>
+
+  <Style Selector="ListBox.episode-list, ListBox.job-list">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+
+  <Style Selector="ListBox.episode-list ListBoxItem">
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="Margin" Value="0,2" />
+    <Setter Property="CornerRadius" Value="8" />
+  </Style>
+
+  <Style Selector="ProgressBar">
+    <Setter Property="Foreground" Value="#2AA89A" />
+  </Style>
+
+  <Style Selector="Border.setup-shell">
+    <Setter Property="Padding" Value="48,36" />
+  </Style>
+
+  <Style Selector="StackPanel.setup-page">
+    <Setter Property="Margin" Value="0,8,0,32" />
+  </Style>
+</Styles>

@@ -67,6 +67,33 @@ await downloadClient.DownloadAsync(streamUrl, "video.mp4", null, new Progress<En
 
 ---
 
+## Desktop app (`SerienStream.App`)
+
+The solution includes an Avalonia desktop client for macOS, Windows, and Linux: search by title (normalized to site slugs), series detail with seasons and movies, a background download queue, history, and settings.
+
+**Requirements:** .NET 10 SDK, FFmpeg on `PATH` or configured in Settings.
+
+```bash
+dotnet run --project SerienStream.App
+```
+
+**Notable features**
+
+- **First-run setup** — host URL, site mode (`serie` / `anime`), FFmpeg path, and download folder
+- **Localization** — German and English UI with an in-app language switcher (Settings)
+- **Audio language** — preferred stream audio follows the UI language until you change it manually in Settings
+- **Captcha unlock** — embedded WebView when the site requires Turnstile verification before hoster links resolve
+
+Settings and queue state are stored in the platform app-data directory (e.g. `~/Library/Application Support/SerienStream/` on macOS).
+
+**Library updates in 1.1.3**
+
+- Browser-like HTTP headers and improved VOE/hoster parsing (`location.replace`, nested HLS URLs in tracking beacons)
+- `DownloadClient.NormalizeStreamUrl` and `StreamDownloadHeadersFor` for more reliable FFmpeg downloads
+- `RedirectCaptchaRequiredException` when a redirect page requires captcha before continuing
+
+---
+
 ## Questions/Issues
 If you have any questions about this library or questions on how to use it. Please [open a new issue](https://github.com/IcySnex/SerienStreamAPI/issues) and I will quickly respond. For more usage examples you can look at the [Tests](https://github.com/IcySnex/SerienStreamAPI/tree/main/SerienStreamAPI.Tests)
 

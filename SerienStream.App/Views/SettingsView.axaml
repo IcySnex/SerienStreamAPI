@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SerienStream.App.ViewModels"
+             xmlns:loc="using:SerienStream.App.Localization"
+             x:Class="SerienStream.App.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <ScrollViewer>
+    <StackPanel Classes="page" Spacing="18" MaxWidth="640" HorizontalAlignment="Left">
+      <TextBlock Classes="title" Text="{loc:Localize Settings.Title}" />
+
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{loc:Localize Settings.UiLanguage}" />
+        <ComboBox ItemsSource="{Binding UiLanguageOptions}"
+                  SelectedItem="{Binding UiLanguage}"
+                  Width="200">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="loc:UiLanguage">
+              <TextBlock Text="{Binding Converter={x:Static loc:LocUiLanguageConverter.Instance}}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{loc:Localize Settings.HostUrl}" />
+        <TextBox Text="{Binding HostUrl}" PlaceholderText="https://s.to/" />
+      </StackPanel>
+
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{loc:Localize Settings.Site}" />
+        <ComboBox ItemsSource="{Binding SiteOptions}" SelectedItem="{Binding Site}" Width="200" />
+        <TextBlock Classes="hint" Text="{loc:Localize Settings.SiteHint}" />
+      </StackPanel>
+
+      <CheckBox IsChecked="{Binding IgnoreCertificateValidation}"
+                Content="{loc:Localize Settings.IgnoreCert}" />
+
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{loc:Localize Settings.FfmpegPath}" />
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBox Text="{Binding FfmpegPath}" />
+          <Button Grid.Column="1" Margin="8,0,0,0" Classes="secondary"
+                  Content="{loc:Localize Settings.DetectFfmpeg}" Command="{Binding DetectFfmpegCommand}" />
+        </Grid>
+      </StackPanel>
+
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{loc:Localize Settings.DownloadFolder}" />
+        <TextBox Text="{Binding DownloadFolder}" />
+      </StackPanel>
+
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{loc:Localize Settings.PreferredAudio}" />
+        <ComboBox ItemsSource="{Binding AudioLanguages}"
+                  SelectedItem="{Binding PreferredAudioLanguage}"
+                  Width="200" />
+      </StackPanel>
+
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{loc:Localize Settings.HosterOrder}" />
+        <TextBox Text="{Binding PreferredHostersText}"
+                 PlaceholderText="VOE, Streamtape, Vidoza, Doodstream" />
+      </StackPanel>
+
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{loc:Localize Settings.FileNamePattern}" />
+        <TextBox Text="{Binding FileNamePattern}" />
+        <TextBlock Classes="hint" TextWrapping="Wrap"
+                   Text="{loc:Localize Settings.FileNameHint}" />
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <Button Classes="accent" Content="{loc:Localize Settings.Save}" Command="{Binding SaveCommand}" />
+        <Button Classes="secondary" Content="{loc:Localize Settings.Reset}" Command="{Binding ResetCommand}" />
+      </StackPanel>
+
+      <Border Classes="status-ok" IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <TextBlock Text="{Binding StatusMessage}" />
+      </Border>
+      <Border Classes="status-error" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" />
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

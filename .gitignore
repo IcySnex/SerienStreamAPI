@@ -16,3 +16,9 @@ SerienStreamAPI/obj/
 
 SerienStreamAPI.Tests/bin/
 SerienStreamAPI.Tests/obj/
+
+SerienStream.App/bin/
+SerienStream.App/obj/
+
+dist/
+publish/
