@@ -1,4 +1,26 @@
-# SerienStreamAPI
+<div align="center">
+  <img src="SerienStream.App/Assets/app-icon-1024.png" alt="SerienStream" width="120" />
+  <h1>SerienStreamAPI</h1>
+  <p><b>Search, stream metadata, and download from SerienStream / AniWorld.</b><br/>
+  .NET library plus an Avalonia desktop app for macOS — with a download queue, DE/EN UI, and FFmpeg downloads.</p>
+
+  <p>
+    <a href="https://github.com/InstaEclipse/SerienStreamAPI/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/InstaEclipse/SerienStreamAPI?style=for-the-badge&logo=github&color=1a1a2e&labelColor=0d0d0d"/></a>
+    <a href="https://github.com/InstaEclipse/SerienStreamAPI/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/InstaEclipse/SerienStreamAPI?style=for-the-badge&logo=github&color=1a1a2e&labelColor=0d0d0d"/></a>
+    <a href="https://github.com/InstaEclipse/SerienStreamAPI/releases/latest"><img alt="Downloads" src="https://img.shields.io/github/downloads/InstaEclipse/SerienStreamAPI/total?style=for-the-badge&logo=github&color=1a1a2e&labelColor=0d0d0d"/></a>
+    <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/InstaEclipse/SerienStreamAPI?style=for-the-badge&color=1a1a2e&labelColor=0d0d0d"/></a>
+  </p>
+
+  <p>
+    <a href="#setup">Setup</a> •
+    <a href="#searching">Searching</a> •
+    <a href="#downloading">Downloading</a> •
+    <a href="#desktop-app-serienstreamapp">Desktop app</a>
+  </p>
+</div>
+
+---
+
 This library allows you to search for any series on [SerienStream.to (s.to)](https://serien.domains/) and [AniWorld.to](https://anicloud.domains/). You can get all meta info about all episodes and movies of each series.
 
 This library also allows you to extract the video stream url of common host-providers (like VOE, StreamTape, Doodstream, Vidoza) and directly download them via FFmpeg.
@@ -76,6 +98,14 @@ The solution includes an Avalonia desktop client for macOS, Windows, and Linux: 
 ```bash
 dotnet run --project SerienStream.App
 ```
+
+**macOS DMG** (self-contained `osx-arm64` app + drag-and-drop installer):
+
+```bash
+./scripts/build-macos-dmg.sh
+```
+
+The image is written to `dist/SerienStream-<version>-macos-arm64.dmg`.
 
 **Notable features**
 
