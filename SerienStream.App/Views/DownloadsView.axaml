@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SerienStream.App.ViewModels"
+             xmlns:models="using:SerienStream.App.Models"
+             xmlns:loc="using:SerienStream.App.Localization"
+             x:Class="SerienStream.App.Views.DownloadsView"
+             x:DataType="vm:DownloadsViewModel">
+  <DockPanel Classes="page">
+    <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,16">
+      <TextBlock Classes="title" Text="{loc:Localize Downloads.Title}" />
+      <TextBlock Classes="hint" Text="{Binding QueueStatusText}" />
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <Button Classes="accent"
+                Content="{loc:Localize Downloads.StartQueue}"
+                Command="{Binding StartQueueCommand}"
+                IsVisible="{Binding IsPaused}" />
+        <Button Classes="secondary"
+                Content="{loc:Localize Downloads.Pause}"
+                Command="{Binding PauseQueueCommand}"
+                IsVisible="{Binding IsRunning}" />
+        <Button Classes="secondary" Content="{loc:Localize Downloads.ClearFinished}" Command="{Binding ClearFinishedCommand}" />
+      </StackPanel>
+    </StackPanel>
+
+    <ListBox ItemsSource="{Binding Jobs}" Classes="job-list">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="models:DownloadJob">
+          <Border Classes="job-card" Margin="0,0,0,10">
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="{Binding Converter={x:Static loc:LocJobDisplayNameConverter.Instance}}"
+                           Classes="ep-title" TextWrapping="Wrap" />
+                <TextBlock Grid.Column="1"
+                           Text="{Binding Status, Converter={x:Static loc:LocJobStatusConverter.Instance}}"
+                           Classes="badge" Margin="12,0,0,0" />
+              </Grid>
+              <TextBlock Text="{Binding ProgressText}" Classes="hint" />
+              <ProgressBar Minimum="0" Maximum="100" Value="{Binding ProgressPercent}" Height="6" />
+              <TextBlock Text="{Binding ErrorMessage}"
+                         Classes="error"
+                         IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                         TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="{loc:Localize Downloads.Cancel}"
+                        Classes="secondary"
+                        Command="{Binding $parent[UserControl].((vm:DownloadsViewModel)DataContext).CancelCommand}"
+                        CommandParameter="{Binding}" />
+                <Button Content="{loc:Localize Downloads.Retry}"
+                        Classes="secondary"
+                        Command="{Binding $parent[UserControl].((vm:DownloadsViewModel)DataContext).RetryCommand}"
+                        CommandParameter="{Binding}" />
+                <Button Content="{loc:Localize Downloads.Remove}"
+                        Classes="secondary"
+                        Command="{Binding $parent[UserControl].((vm:DownloadsViewModel)DataContext).RemoveCommand}"
+                        CommandParameter="{Binding}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</UserControl>

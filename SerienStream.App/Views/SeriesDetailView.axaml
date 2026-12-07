@@ -1,0 +1,106 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SerienStream.App.ViewModels"
+             xmlns:models="using:SerienStream.App.Models"
+             xmlns:loc="using:SerienStream.App.Localization"
+             x:Class="SerienStream.App.Views.SeriesDetailView"
+             x:DataType="vm:SeriesDetailViewModel">
+  <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,Auto">
+    <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Classes="page-header" Spacing="12">
+      <Button Classes="link" Content="{loc:Localize Series.BackToSearch}" Command="{Binding GoHomeCommand}" HorizontalAlignment="Left" />
+
+      <Grid ColumnDefinitions="200,*" RowDefinitions="Auto" IsVisible="{Binding Series, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <Border Classes="banner" Width="200" Height="280" ClipToBounds="True">
+          <Image Source="{Binding BannerImage}" Stretch="UniformToFill" />
+        </Border>
+        <StackPanel Grid.Column="1" Margin="20,0,0,0" Spacing="10" VerticalAlignment="Center">
+          <TextBlock Classes="title" Text="{Binding Series.Title}" TextWrapping="Wrap" />
+          <TextBlock Classes="meta" Text="{Binding MetaText}" TextWrapping="Wrap" />
+          <TextBlock Classes="body" Text="{Binding Series.Description}" TextWrapping="Wrap" MaxHeight="120" TextTrimming="CharacterEllipsis" />
+          <TextBlock Classes="hint" Text="{Binding StatusMessage}" />
+        </StackPanel>
+      </Grid>
+
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <ItemsControl ItemsSource="{Binding Seasons}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="8" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:Int32">
+                <Button Content="{Binding Converter={x:Static loc:LocSeasonChipConverter.Instance}}"
+                        Command="{Binding $parent[UserControl].((vm:SeriesDetailViewModel)DataContext).SelectSeasonCommand}"
+                        CommandParameter="{Binding}"
+                        Classes="chip" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Content="{loc:Localize Series.Movies}"
+                  Classes="chip"
+                  IsVisible="{Binding Series.HasMovies}"
+                  Command="{Binding SelectMoviesCommand}" />
+        </StackPanel>
+      </ScrollViewer>
+
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <Button Content="{loc:Localize Series.SelectAll}" Command="{Binding ToggleSelectAllCommand}" Classes="secondary" />
+        <Button Content="{loc:Localize Series.QueueSelection}" Command="{Binding QueueSelectedEpisodesCommand}" Classes="accent" />
+        <ProgressBar IsIndeterminate="True" Width="120" Height="4" IsVisible="{Binding IsBusy}" VerticalAlignment="Center" />
+      </StackPanel>
+
+      <Border Classes="status-error" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" />
+      </Border>
+    </StackPanel>
+
+    <ListBox Grid.Row="1" Grid.Column="0"
+             Classes="episode-list"
+             ItemsSource="{Binding Episodes}"
+             SelectedItem="{Binding SelectedEpisode}">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="models:EpisodeListItem">
+          <Grid ColumnDefinitions="Auto,Auto,*,Auto" Margin="0,6">
+            <CheckBox IsChecked="{Binding IsSelected}" VerticalAlignment="Center" Margin="0,0,12,0" />
+            <TextBlock Grid.Column="1" Text="{Binding Number, StringFormat={}{0:00}}"
+                       Classes="ep-number" VerticalAlignment="Center" Width="36" />
+            <StackPanel Grid.Column="2" Spacing="2">
+              <TextBlock Text="{Binding Title}" Classes="ep-title" TextTrimming="CharacterEllipsis" />
+              <TextBlock Text="{Binding LanguagesText}" Classes="hint" />
+              <TextBlock Text="{Binding HostersText}" Classes="hint" />
+            </StackPanel>
+            <Button Grid.Column="3"
+                    Content="{loc:Localize Series.Streams}"
+                    Classes="secondary"
+                    Command="{Binding $parent[UserControl].((vm:SeriesDetailViewModel)DataContext).OpenStreamsCommand}"
+                    CommandParameter="{Binding}" />
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+    <Border Grid.Row="1" Grid.Column="1"
+            Classes="side-panel"
+            Width="320"
+            IsVisible="{Binding IsStreamPanelOpen}">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Classes="section-title" Text="{loc:Localize Series.PickStream}" Margin="0,0,0,12" />
+        <Button DockPanel.Dock="Bottom"
+                Classes="accent"
+                Content="{loc:Localize Series.AddToQueue}"
+                Command="{Binding QueueSelectedStreamCommand}"
+                Margin="0,16,0,0" />
+        <ListBox ItemsSource="{Binding StreamOptions}"
+                 SelectedItem="{Binding SelectedStream}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="models:StreamOption">
+              <TextBlock Text="{Binding Display}" Margin="4" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Border>
+  </Grid>
+</UserControl>

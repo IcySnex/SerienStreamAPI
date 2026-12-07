@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SerienStream.App.ViewModels"
+        xmlns:loc="using:SerienStream.App.Localization"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+        x:Class="SerienStream.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/app-icon.ico"
+        Width="1180"
+        Height="780"
+        MinWidth="900"
+        MinHeight="600"
+        Title="SerienStream"
+        TransparencyLevelHint="None">
+
+  <Grid>
+    <Grid IsVisible="{Binding IsSetupActive, Converter={x:Static BoolConverters.Not}}">
+      <Grid ColumnDefinitions="220,*">
+        <Border Classes="sidebar">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="20,28,20,24">
+              <TextBlock Classes="brand-side" Text="SerienStream" />
+              <TextBlock Classes="hint" Text="{loc:Localize App.Subtitle}" />
+            </StackPanel>
+
+            <StackPanel Margin="12,0" Spacing="4">
+              <Button Classes="nav" Content="{loc:Localize Nav.Search}" Command="{Binding NavigateHomeCommand}" />
+              <Button Classes="nav" Content="{loc:Localize Nav.Downloads}" Command="{Binding NavigateDownloadsCommand}" />
+              <Button Classes="nav" Content="{loc:Localize Nav.History}" Command="{Binding NavigateHistoryCommand}" />
+              <Button Classes="nav" Content="{loc:Localize Nav.Settings}" Command="{Binding NavigateSettingsCommand}" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+
+        <Border Grid.Column="1" Classes="content-shell">
+          <ContentControl Content="{Binding CurrentPage}" />
+        </Border>
+      </Grid>
+    </Grid>
+
+    <Border IsVisible="{Binding IsSetupActive}" Classes="content-shell setup-shell">
+      <ContentControl Content="{Binding Setup}" />
+    </Border>
+  </Grid>
+</Window>

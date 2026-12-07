@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SerienStream.App.ViewModels"
+             xmlns:loc="using:SerienStream.App.Localization"
+             x:Class="SerienStream.App.Views.HomeView"
+             x:DataType="vm:HomeViewModel">
+  <ScrollViewer>
+    <StackPanel Classes="page" Spacing="28" MaxWidth="720" HorizontalAlignment="Left">
+      <StackPanel Spacing="8">
+        <TextBlock Classes="brand" Text="SerienStream" />
+        <TextBlock Classes="subtitle"
+                   Text="{loc:Localize Home.Subtitle}"
+                   TextWrapping="Wrap" />
+      </StackPanel>
+
+      <StackPanel Spacing="12">
+        <TextBlock Classes="label" Text="{loc:Localize Home.TitleOrSlug}" />
+        <TextBox PlaceholderText="{loc:Localize Home.SearchPlaceholder}"
+                 Text="{Binding SearchQuery}"
+                 Classes="search" />
+        <TextBlock Classes="hint"
+                   IsVisible="{Binding SlugPreview, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                   Text="{Binding SlugPreview}" />
+
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <ComboBox ItemsSource="{Binding SiteLabels}"
+                    SelectedIndex="{Binding SelectedSiteIndex}"
+                    Width="200" />
+          <Button Classes="accent"
+                  Content="{loc:Localize Home.LoadSeries}"
+                  Command="{Binding SearchCommand}"
+                  IsEnabled="{Binding !IsBusy}" />
+        </StackPanel>
+      </StackPanel>
+
+      <Border Classes="status-error" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" />
+      </Border>
+
+      <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding IsBusy}">
+        <ProgressBar IsIndeterminate="True" Width="160" Height="4" />
+        <TextBlock Classes="hint" Text="{loc:Localize Home.Loading}" VerticalAlignment="Center" />
+      </StackPanel>
+
+      <Border Classes="card-muted">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="label" Text="{loc:Localize Home.NoticeTitle}" />
+          <TextBlock Classes="hint" TextWrapping="Wrap"
+                     Text="{loc:Localize Home.NoticeBody}" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

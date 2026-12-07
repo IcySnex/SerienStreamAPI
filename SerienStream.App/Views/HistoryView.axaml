@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SerienStream.App.ViewModels"
+             xmlns:models="using:SerienStream.App.Models"
+             xmlns:loc="using:SerienStream.App.Localization"
+             x:Class="SerienStream.App.Views.HistoryView"
+             x:DataType="vm:HistoryViewModel">
+  <DockPanel Classes="page">
+    <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,16">
+      <TextBlock Classes="title" Text="{loc:Localize History.Title}" />
+      <Button Classes="secondary" Content="{loc:Localize History.Clear}" Command="{Binding ClearCommand}" HorizontalAlignment="Left" />
+    </StackPanel>
+
+    <ListBox ItemsSource="{Binding Entries}" Classes="job-list">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="models:HistoryEntry">
+          <Border Classes="job-card" Margin="0,0,0,10">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="4">
+                <TextBlock Text="{Binding Converter={x:Static loc:LocHistoryDisplayNameConverter.Instance}}"
+                           Classes="ep-title" TextWrapping="Wrap" />
+                <TextBlock Classes="hint"
+                           Text="{Binding CompletedAt, Converter={x:Static loc:LocDateFormatConverter.Instance}}" />
+                <TextBlock Classes="hint" Text="{Binding FilePath}" TextTrimming="CharacterEllipsis"
+                           IsVisible="{Binding Success}" />
+                <TextBlock Classes="error" Text="{Binding ErrorMessage}" TextWrapping="Wrap"
+                           IsVisible="{Binding !Success}" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="6" Margin="12,0,0,0">
+                <Button Content="{loc:Localize History.OpenFolder}"
+                        Classes="secondary"
+                        Command="{Binding $parent[UserControl].((vm:HistoryViewModel)DataContext).OpenFolderCommand}"
+                        CommandParameter="{Binding}" />
+                <Button Content="{loc:Localize Downloads.Remove}"
+                        Classes="secondary"
+                        Command="{Binding $parent[UserControl].((vm:HistoryViewModel)DataContext).RemoveCommand}"
+                        CommandParameter="{Binding}" />
+              </StackPanel>
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</UserControl>

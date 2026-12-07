@@ -1,12 +1,12 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFrameworks>net8.0;net10.0</TargetFrameworks>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 
-		<Version>1.1.2</Version>
-		<AssemblyVersion>1.1.2</AssemblyVersion>
-		<FileVersion>1.1.2</FileVersion>
+		<Version>1.1.3</Version>
+		<AssemblyVersion>1.1.3</AssemblyVersion>
+		<FileVersion>1.1.3</FileVersion>
 
 		<Title>SerienStream/AniWorld API</Title>
 		<Authors>IcySnex</Authors>
@@ -22,8 +22,9 @@
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 		<!--<GenerateDocumentationFile>true</GenerateDocumentationFile>-->
 		<PackageReleaseNotes>
-			- Fixed release year and season count parsing when getting series
-			- Updated dependencies
+			- Avalonia desktop app (SerienStream.App) with setup wizard, download queue, and history
+			- UI localization (German/English) and audio-language coupling to UI language
+			- Improved hoster stream extraction, stream URL normalization, and captcha redirect handling
 		</PackageReleaseNotes>
 	</PropertyGroup>
 
